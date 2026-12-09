@@ -1,0 +1,492 @@
+
+/* =========================================
+   THE PAPU AWARDS - CEREMONIA
+========================================= */
+
+.ceremony-lobby {
+
+    position: relative;
+    isolation: isolate;
+
+    box-sizing: border-box;
+
+    width: calc(100% - 32px);
+
+    max-width: 780px;
+
+    margin: 45px auto;
+
+    padding: 60px 35px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #352619,
+        #17120d 45%,
+        #0b0907 85%
+    );
+
+    border: 1px solid #806339;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 80px #0009,
+        0 0 45px #d6b36b11;
+
+    animation:
+        ceremonyLobbyEnter 0.8s ease both;
+}
+
+/* ILUMINACIÓN AMBIENTAL */
+
+.ceremony-ambient {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse at top,
+        #d6b36b22,
+        transparent 60%
+    );
+}
+
+/* MARCA */
+
+.ceremony-brand {
+
+    color: #d6b36b;
+
+    font-size: 12px;
+
+    letter-spacing: 6px;
+
+    line-height: 1.8;
+}
+
+.ceremony-year {
+
+    color: #b59760;
+
+    font-size: 16px;
+
+    margin: 10px 0;
+}
+
+/* ICONO PRINCIPAL */
+
+.ceremony-lobby-icon {
+
+    font-size: 100px;
+
+    color: #e9cd8e;
+
+    margin: 35px auto 20px;
+
+    text-shadow: 0 0 45px #d6b36b55;
+
+    animation:
+        ceremonyLobbyGlow 3s ease infinite;
+}
+
+/* TÍTULO */
+
+.ceremony-lobby h2 {
+
+    font-family: Georgia, serif;
+
+    color: #f1d89b;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    font-weight: normal;
+
+    margin: 20px auto;
+
+    overflow-wrap: anywhere;
+}
+
+.ceremony-lobby p {
+
+    color: #b8aa91;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    max-width: 480px;
+
+    margin: 20px auto;
+}
+
+/* LÍNEA DORADA */
+
+.ceremony-gold-line {
+
+    height: 1px;
+
+    width: 85%;
+
+    margin: 35px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b88c44,
+        transparent
+    );
+}
+
+/* ESTADOS */
+
+.ceremony-status {
+
+    display: inline-block;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    margin: 5px auto 25px;
+}
+
+.ceremony-status.locked {
+
+    color: #b59760;
+
+    border: 1px solid #66502e;
+
+    background: #241c12;
+}
+
+.ceremony-status.available {
+
+    color: #a1d9ad;
+
+    border: 1px solid #355b40;
+
+    background: #19352266;
+}
+
+/* ACCIONES */
+
+#ceremonyLobbyActions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+/* BOTONES */
+
+.ceremony-lobby .ceremony-button {
+
+    display: inline-block;
+
+    box-sizing: border-box;
+
+    width: auto;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    padding: 14px 24px;
+
+    margin: 8px;
+
+    border: 1px solid #806339;
+
+    border-radius: 8px;
+
+    background: #241c12;
+
+    color: #e5c17c;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.ceremony-lobby .ceremony-primary {
+
+    color: #181107;
+
+    background: linear-gradient(
+        135deg,
+        #f5dda4,
+        #bc9048
+    );
+
+    border-color: #e9cd8e;
+
+    font-weight: bold;
+}
+
+.ceremony-lobby button:hover:not(:disabled) {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 0 25px #d6b36b33;
+}
+
+.ceremony-lobby button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.ceremony-back {
+
+    display: inline-block;
+
+    color: #b59760;
+
+    font-size: 12px;
+
+    margin-top: 30px;
+
+    text-decoration: none;
+}
+
+.ceremony-back:hover {
+
+    color: #f1d89b;
+}
+
+/* CEREMONIA DISPONIBLE */
+
+.ceremony-available {
+
+    border-color: #b88c44;
+
+    background: radial-gradient(
+        ellipse at top,
+        #49351d,
+        #21170e 40%,
+        #0b0907 85%
+    );
+
+    box-shadow:
+        0 20px 80px #0009,
+        0 0 60px #d6b36b22;
+}
+
+/* ESTADÍSTICAS */
+
+.ceremony-ready-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin: 35px auto;
+
+    max-width: 500px;
+}
+
+.ceremony-ready-stats > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px 10px;
+
+    background: #241c12;
+
+    border: 1px solid #66502e;
+
+    border-radius: 10px;
+}
+
+.ceremony-ready-stats strong {
+
+    font-family: Georgia, serif;
+
+    font-size: 35px;
+
+    color: #f1d89b;
+}
+
+.ceremony-ready-stats span {
+
+    font-size: 12px;
+
+    color: #b8aa91;
+}
+
+.ceremony-lobby .ceremony-ready-message {
+
+    color: #a1d9ad;
+
+    font-size: 13px;
+}
+
+/* BARRA DE CARGA */
+
+.ceremony-loading {
+
+    width: 80%;
+
+    height: 5px;
+
+    overflow: hidden;
+
+    margin: 30px auto;
+
+    background: #382b19;
+
+    border-radius: 20px;
+}
+
+.ceremony-loading span {
+
+    display: block;
+
+    width: 35%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #806339,
+        #f1d89b
+    );
+
+    animation:
+        ceremonyLoading 1.4s ease infinite;
+}
+
+/* ANIMACIONES */
+
+@keyframes ceremonyLobbyEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes ceremonyLobbyGlow {
+
+    0%, 100% {
+
+        filter: brightness(1);
+    }
+
+    50% {
+
+        filter: brightness(1.3);
+    }
+}
+
+@keyframes ceremonyLoading {
+
+    from {
+
+        transform: translateX(-100%);
+    }
+
+    to {
+
+        transform: translateX(300%);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .ceremony-lobby {
+
+        width: calc(100% - 20px);
+
+        margin: 25px auto;
+
+        padding: 35px 20px;
+    }
+
+    .ceremony-brand {
+
+        font-size: 10px;
+
+        letter-spacing: 4px;
+    }
+
+    .ceremony-lobby-icon {
+
+        font-size: 75px;
+    }
+
+    .ceremony-lobby p {
+
+        font-size: 13px;
+    }
+
+    .ceremony-ready-stats {
+
+        gap: 8px;
+    }
+
+    .ceremony-ready-stats strong {
+
+        font-size: 25px;
+    }
+
+    .ceremony-ready-stats span {
+
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ceremony-lobby,
+
+    .ceremony-lobby-icon,
+
+    .ceremony-loading span {
+
+        animation: none;
+    }
+
+    .ceremony-lobby button {
+
+        transition: none;
+    }
+}

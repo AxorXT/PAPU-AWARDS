@@ -1,0 +1,875 @@
+
+/* =========================================
+   THE PAPU AWARDS
+   CATEGORÍAS Y NOMINADOS
+========================================= */
+
+/* =========================================
+   TÍTULO DE CATEGORÍA
+========================================= */
+
+.award-title-emblem {
+
+    font-size: clamp(60px, 9vw, 135px);
+
+    line-height: 1;
+
+    color: #e9cd8e;
+
+    text-shadow:
+        0 0 40px #d6b36b66;
+
+    animation:
+        awardEmblemEnter 1.4s ease both;
+}
+
+.award-category-title {
+
+    max-width: 1150px;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(35px, 6.5vw, 110px);
+
+    font-weight: normal;
+
+    line-height: 1.1;
+
+    margin: 15px 0;
+
+    overflow-wrap: anywhere;
+
+    color: #e9cd8e;
+
+    background: linear-gradient(
+
+        180deg,
+
+        #fff0bc,
+
+        #d6b36b,
+
+        #b88c44,
+
+        #f1d89b
+
+    );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        presentationTitleEnter
+        1.3s
+        0.2s
+        both;
+}
+
+.award-category-description {
+
+    color: #c5b59a;
+
+    max-width: 850px;
+
+    font-size: clamp(16px, 2vw, 30px);
+
+    line-height: 1.7;
+
+    margin: 15px 0;
+
+    overflow-wrap: anywhere;
+
+    animation:
+        presentationFadeUp
+        1s
+        0.5s
+        both;
+}
+
+.award-category-caption {
+
+    color: #a58b61;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    line-height: 1.8;
+
+    margin-top: 15px;
+}
+
+/* =========================================
+   PANTALLA DE NOMINADOS
+========================================= */
+
+.award-nominees-heading {
+
+    color: #f1d89b;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 4.2vw, 65px);
+
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin: 10px 0;
+
+    max-width: 1200px;
+
+    overflow-wrap: anywhere;
+}
+
+.award-nominees-intro {
+
+    font-size: clamp(18px, 2vw, 30px);
+
+    color: #d6b36b;
+
+    margin: 10px 0;
+
+    font-style: italic;
+
+    animation:
+        presentationFadeUp
+        0.8s
+        both;
+}
+
+/* CUADRÍCULA AUTOMÁTICA */
+
+.award-nominees-grid {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: stretch;
+
+    justify-content: center;
+
+    gap: clamp(12px, 1.8vw, 28px);
+
+    width: 100%;
+
+    max-width: 1350px;
+
+    margin: 10px auto;
+}
+
+/* TARJETAS */
+
+.award-nominee-card {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 10px;
+
+    border: 1px solid #806339;
+
+    border-radius: 7px;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #352719,
+
+        #17110c
+
+    );
+
+    box-shadow:
+        0 15px 35px #0007;
+
+    overflow: hidden;
+
+    animation:
+        awardNomineeEnter
+        0.9s
+        both;
+}
+
+.few-nominees .award-nominee-card {
+
+    width: clamp(130px, 20vw, 260px);
+}
+
+.medium-nominees .award-nominee-card {
+
+    width: clamp(115px, 14vw, 190px);
+}
+
+.many-nominees .award-nominee-card {
+
+    width: clamp(100px, 11vw, 155px);
+}
+
+/* MARCO DE FOTO */
+
+.award-nominee-photo {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    display: grid;
+
+    place-items: center;
+
+    overflow: hidden;
+
+    background: #382b19;
+
+    border: 1px solid #806339;
+
+    border-radius: 4px;
+}
+
+.award-nominee-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    animation:
+        awardPhotoZoom
+        12s
+        ease-in-out
+        both;
+}
+
+.award-photo-fallback {
+
+    color: #b59760;
+
+    font-size: 50px;
+}
+
+/* BRILLO SOBRE LAS FOTOGRAFÍAS */
+
+.award-nominee-photo::after {
+
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+
+        125deg,
+
+        transparent 30%,
+
+        #f1d89b12 48%,
+
+        transparent 65%
+
+    );
+}
+
+/* NOMBRES */
+
+.award-nominee-name {
+
+    color: #f1d89b;
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: clamp(15px, 1.6vw, 25px);
+
+    line-height: 1.25;
+
+    margin: 5px 0;
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+}
+
+.award-nominee-real-name {
+
+    color: #a58b61;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SOBRE DORADO
+========================================= */
+
+.award-envelope-heading {
+
+    color: #e9cd8e;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(26px, 4vw, 60px);
+
+    font-style: italic;
+
+    margin: 10px 0;
+
+    animation:
+        presentationFadeUp
+        1.2s
+        0.3s
+        both;
+}
+
+.award-envelope {
+
+    position: relative;
+
+    width: clamp(220px, 35vw, 480px);
+
+    max-width: 90%;
+
+    aspect-ratio: 1.65 / 1;
+
+    margin: 20px auto;
+
+    perspective: 1200px;
+
+    animation:
+        awardEnvelopeEnter
+        1.5s
+        ease
+        both;
+}
+
+.award-envelope-shadow {
+
+    position: absolute;
+
+    bottom: -15%;
+
+    left: 5%;
+
+    right: 5%;
+
+    height: 20%;
+
+    background: #0009;
+
+    border-radius: 50%;
+
+    filter: blur(20px);
+}
+
+.award-envelope-body {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 1px solid #f1d89b;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #e9cd8e,
+
+        #b88c44,
+
+        #d6b36b
+
+    );
+
+    box-shadow:
+
+        0 15px 45px #0008,
+
+        0 0 35px #d6b36b33;
+
+    overflow: hidden;
+}
+
+.award-envelope-fold-left {
+
+    position: absolute;
+
+    inset: 0;
+
+    clip-path: polygon(
+
+        0 0,
+
+        55% 50%,
+
+        0 100%
+
+    );
+
+    background: linear-gradient(
+
+        90deg,
+
+        #b88c44,
+
+        #e9cd8e
+
+    );
+}
+
+.award-envelope-fold-right {
+
+    position: absolute;
+
+    inset: 0;
+
+    clip-path: polygon(
+
+        100% 0,
+
+        45% 50%,
+
+        100% 100%
+
+    );
+
+    background: linear-gradient(
+
+        270deg,
+
+        #b88c44,
+
+        #e9cd8e
+
+    );
+}
+
+.award-envelope-fold-bottom {
+
+    position: absolute;
+
+    inset: 0;
+
+    clip-path: polygon(
+
+        0 100%,
+
+        50% 28%,
+
+        100% 100%
+
+    );
+
+    background: linear-gradient(
+
+        0deg,
+
+        #b88c44,
+
+        #e9cd8e
+
+    );
+}
+
+.award-envelope-flap {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 65%;
+
+    clip-path: polygon(
+
+        0 0,
+
+        100% 0,
+
+        50% 100%
+
+    );
+
+    background: linear-gradient(
+
+        180deg,
+
+        #f1d89b,
+
+        #b88c44
+
+    );
+
+    filter:
+        drop-shadow(0 4px 3px #59401e66);
+}
+
+/* SELLO */
+
+.award-envelope-seal {
+
+    position: absolute;
+
+    top: 63%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: grid;
+
+    place-items: center;
+
+    width: 16%;
+
+    aspect-ratio: 1 / 1;
+
+    border: 2px solid #e9cd8e;
+
+    border-radius: 50%;
+
+    color: #f1d89b;
+
+    font-size: clamp(20px, 3vw, 45px);
+
+    background: radial-gradient(
+
+        circle,
+
+        #806339,
+
+        #49351d
+
+    );
+
+    box-shadow:
+        0 5px 10px #0006;
+}
+
+.award-envelope-placeholder {
+
+    color: #a58b61;
+
+    font-size: 12px;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.6;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes awardEmblemEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.5)
+                   translateY(-25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1)
+                   translateY(0);
+    }
+}
+
+@keyframes awardNomineeEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(35px)
+                   scale(0.9);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0)
+                   scale(1);
+    }
+}
+
+@keyframes awardPhotoZoom {
+
+    from {
+
+        transform: scale(1);
+    }
+
+    to {
+
+        transform: scale(1.08);
+    }
+}
+
+@keyframes awardEnvelopeEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px)
+                   rotateX(18deg)
+                   scale(0.85);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0)
+                   rotateX(0deg)
+                   scale(1);
+    }
+}
+
+/* =========================================
+   ADAPTACIÓN A CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .award-category-title {
+
+        font-size: clamp(30px, 9vw, 55px);
+    }
+
+    .award-category-description {
+
+        font-size: 15px;
+    }
+
+    .award-category-caption {
+
+        letter-spacing: 2px;
+
+        font-size: 9px;
+    }
+
+    .award-nominees-grid {
+
+        gap: 10px;
+    }
+
+    .few-nominees .award-nominee-card,
+    .medium-nominees .award-nominee-card,
+    .many-nominees .award-nominee-card {
+
+        width: min(46%, 170px);
+
+        padding: 7px;
+    }
+
+    .award-nominee-name {
+
+        font-size: 16px;
+    }
+
+    .award-nominee-real-name {
+
+        font-size: 10px;
+    }
+}
+
+/* PANTALLAS DE POCA ALTURA */
+
+@media (max-height: 600px)
+       and (min-width: 701px) {
+
+    .award-title-emblem {
+
+        font-size: 65px;
+    }
+
+    .award-category-title {
+
+        font-size: clamp(30px, 5vw, 60px);
+    }
+
+    .award-nominee-photo {
+
+        max-height: 180px;
+    }
+
+    .award-envelope {
+
+        width: 250px;
+
+        margin: 10px auto;
+    }
+
+    .award-envelope-heading {
+
+        font-size: 28px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .award-title-emblem,
+    .award-category-title,
+    .award-category-description,
+    .award-nominee-card,
+    .award-nominee-photo img,
+    .award-envelope,
+    .award-envelope-heading,
+    .award-nominees-intro {
+
+        animation: none !important;
+    }
+}
+
+
+/* =========================================
+   DISTRIBUCIÓN DE CUATRO FINALISTAS
+========================================= */
+
+.award-nominees-grid.four-nominees {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: clamp(12px, 2vw, 30px);
+
+    width: 100%;
+
+    max-width: 1150px;
+
+    margin: 15px auto;
+}
+
+.four-nominees .award-nominee-card {
+
+    width: 100%;
+
+    max-width: none;
+
+    padding: 12px;
+}
+
+.four-nominees .award-nominee-photo {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+}
+
+.four-nominees .award-nominee-name {
+
+    font-size: clamp(18px, 2vw, 32px);
+
+    margin: 8px 0;
+}
+
+.four-nominees .award-nominee-real-name {
+
+    font-size: clamp(10px, 1vw, 15px);
+}
+
+/* =========================================
+   ADAPTACIÓN A CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .award-nominees-grid.four-nominees {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+        max-width: 420px;
+    }
+
+    .four-nominees .award-nominee-card {
+
+        width: 100%;
+
+        padding: 7px;
+    }
+
+    .four-nominees .award-nominee-name {
+
+        font-size: 18px;
+    }
+
+    .four-nominees .award-nominee-real-name {
+
+        font-size: 10px;
+    }
+}
+
+/* PANTALLAS DE POCA ALTURA */
+
+@media (max-height: 600px)
+       and (min-width: 701px) {
+
+    .award-nominees-grid.four-nominees {
+
+        max-width: 850px;
+    }
+
+    .four-nominees .award-nominee-photo {
+
+        max-height: 180px;
+    }
+
+    .four-nominees .award-nominee-name {
+
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,462 @@
+
+/* ===================================
+   PAPU AWARDS - CONTROL DEL EVENTO
+=================================== */
+
+.control-view {
+    display: grid;
+    gap: 20px;
+    text-align: left;
+}
+
+.control-view h3 {
+    color: #ecd29c;
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.control-view p {
+    font-size: 13px;
+    margin: 8px 0;
+    color: #b8aa91;
+}
+
+/* ENCABEZADO */
+
+.control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* BOTONES COMPACTOS */
+
+.control-view .control-button {
+    width: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+    padding: 11px 18px;
+    border: 1px solid #715a34;
+    border-radius: 8px;
+    background: #241c12;
+    color: #e4c383;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.control-view .control-button:hover {
+    background: #382b1a;
+    border-color: #d8b470;
+    transform: translateY(-2px);
+}
+
+.control-view .control-primary {
+    background: linear-gradient(
+        135deg,
+        #eed59b,
+        #b88c44
+    );
+    color: #181107;
+    font-weight: bold;
+}
+
+.control-view .control-primary:hover {
+    background: linear-gradient(
+        135deg,
+        #ffe6ab,
+        #c99d51
+    );
+}
+
+.control-view button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* PANELES */
+
+.control-panel {
+    padding: 25px;
+    border: 1px solid #57472e;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #211b13,
+        #17130e
+    );
+    animation: adminEnter 0.4s ease;
+}
+
+.control-panel > button {
+    margin: 12px 10px 8px 0;
+}
+
+.control-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #3b3020;
+    color: #c5b59a;
+    font-size: 13px;
+}
+
+.control-status-row:last-child {
+    border-bottom: none;
+}
+
+/* SWITCH */
+
+.control-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    margin-top: 15px;
+    border-top: 1px solid #57472e;
+}
+
+.control-switch-row strong {
+    color: #ecd29c;
+    font-size: 15px;
+}
+
+.control-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 26px;
+    cursor: pointer;
+}
+
+.control-switch input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.control-slider {
+    position: absolute;
+    inset: 0;
+    background: #4a4031;
+    border: 1px solid #66502e;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.control-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background: #b3a387;
+    transition: 0.3s;
+}
+
+.control-switch input:checked +
+.control-slider {
+    background: #a68043;
+}
+
+.control-switch input:checked +
+.control-slider::before {
+    transform: translateX(21px);
+    background: #f5dda4;
+}
+
+.control-switch input:focus-visible +
+.control-slider {
+    outline: 2px solid #f5dda4;
+    outline-offset: 3px;
+}
+
+.control-switch input:disabled +
+.control-slider {
+    opacity: 0.4;
+}
+
+/* ESTADÍSTICAS */
+
+.control-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.control-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px;
+    border-radius: 12px;
+    background: #211b13;
+    border: 1px solid #57472e;
+}
+
+.control-stat strong {
+    font-size: 36px;
+    font-family: Georgia, serif;
+    color: #f1d89b;
+}
+
+.control-stat span {
+    color: #b8aa91;
+    font-size: 13px;
+}
+
+/* PROGRESO */
+
+.control-progress-number {
+    display: block;
+    font-size: 38px;
+    font-family: Georgia, serif;
+    color: #e9cd8e;
+    margin: 15px 0;
+}
+
+.control-progress {
+    width: 100%;
+    height: 9px;
+    background: #382b19;
+    overflow: hidden;
+    border-radius: 30px;
+    margin: 15px 0;
+}
+
+.control-progress-fill {
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #967039,
+        #f1d89b
+    );
+    animation: progressEnter 0.8s ease;
+}
+
+/* BUSCADOR */
+
+.control-view input[type="search"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    background: #100e0b;
+    border: 1px solid #66502e;
+    color: #e9cd8e;
+    margin: 12px 0;
+    outline: none;
+}
+
+.control-view input[type="search"]:focus {
+    border-color: #e9cd8e;
+}
+
+/* PARTICIPANTES */
+
+.control-participant-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.control-participant {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    background: #17130e;
+    border: 1px solid #493b28;
+    border-radius: 9px;
+}
+
+.control-participant img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    background: #382b19;
+    border-radius: 8px;
+    border: 1px solid #806339;
+    font-size: 10px;
+}
+
+.control-participant-info {
+    flex: 1;
+    min-width: 100px;
+    overflow-wrap: anywhere;
+}
+
+.control-participant-info strong {
+    color: #ecd29c;
+    font-size: 14px;
+}
+
+.control-participant-info p {
+    margin: 5px 0 0;
+    font-size: 11px;
+}
+
+/* CEREMONIA */
+
+.ceremony-control-hero {
+    text-align: center;
+    padding: 50px 20px;
+    border: 1px solid #715a34;
+    border-radius: 12px;
+    background: radial-gradient(
+        ellipse at center,
+        #44321a,
+        #17130e 65%,
+        #100e0b
+    );
+    animation: adminEnter 0.6s ease;
+}
+
+.ceremony-control-icon {
+    font-size: 85px;
+    color: #e9cd8e;
+    text-shadow: 0 0 45px #d6b36b88;
+    animation: ceremonyGlow 3s infinite;
+}
+
+.ceremony-control-hero span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #c6a15b;
+}
+
+.ceremony-control-hero h2 {
+    color: #f1d89b;
+    font-size: 42px;
+    margin: 20px 0;
+    font-family: Georgia, serif;
+}
+
+@keyframes ceremonyGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+/* MENSAJES */
+
+.control-notice {
+    color: #e5c17c !important;
+    padding: 13px;
+    background: #302419;
+    border: 1px solid #634b2d;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.control-notice:empty {
+    display: none;
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+
+    .control-panel {
+        padding: 16px;
+    }
+
+    .control-stat {
+        padding: 12px;
+    }
+
+    .control-stat strong {
+        font-size: 25px;
+    }
+
+    .control-stat span {
+        font-size: 11px;
+    }
+
+    .control-participant {
+        gap: 8px;
+    }
+
+    .control-participant img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .control-view .control-button {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .ceremony-control-hero h2 {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .control-panel,
+    .control-progress-fill,
+    .ceremony-control-hero,
+    .ceremony-control-icon {
+        animation: none;
+    }
+
+    .control-view button,
+    .control-slider,
+    .control-slider::before {
+        transition: none;
+    }
+}
+
+/* ZONA DE PELIGRO */
+
+.control-danger-panel {
+
+    border-color: #673737;
+
+    background: linear-gradient(
+        135deg,
+        #281717,
+        #17130e
+    );
+}
+
+.control-danger-panel h3 {
+
+    color: #e49595;
+}
+
+.control-view .control-danger-button {
+
+    color: #f0aaaa;
+
+    border-color: #8b4545;
+
+    background: #422020;
+}
+
+.control-view .control-danger-button:hover {
+
+    background: #632c2c;
+
+    border-color: #c66c6c;
+}

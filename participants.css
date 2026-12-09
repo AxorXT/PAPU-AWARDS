@@ -1,0 +1,163 @@
+
+/* ===================================
+   PAPU AWARDS - PARTICIPANTES
+=================================== */
+
+.participant-view {
+    display: grid;
+    gap: 18px;
+    text-align: left;
+}
+
+.participant-view h3 {
+    color: #ecd29c;
+    margin: 0 0 8px;
+}
+
+/* ENCABEZADO Y BOTONES */
+
+.participant-header,
+.participant-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.participant-view button {
+    width: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+    white-space: normal;
+}
+
+/* CAMPOS DE TEXTO */
+
+.participant-view input {
+    box-sizing: border-box;
+    width: 100%;
+    background: #100e0b;
+    color: #f0d8a5;
+    border: 1px solid #66502e;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* LISTA DE PARTICIPANTES */
+
+.participant-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 220px), 1fr)
+        );
+
+    gap: 16px;
+}
+
+/* TARJETAS Y FORMULARIO */
+
+.participant-card,
+.participant-form {
+    background: #211b13;
+    border: 1px solid #57472e;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+/* FOTOGRAFÍA PRINCIPAL */
+
+.participant-card img,
+.participant-no-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #30261a;
+    margin-bottom: 12px;
+}
+
+.participant-no-photo {
+    display: grid;
+    place-items: center;
+    color: #c6a15b;
+}
+
+.participant-card p {
+    margin: 5px 0 10px;
+    font-size: 13px;
+}
+
+.participant-card .participant-actions {
+    justify-content: flex-start;
+}
+
+/* FORMULARIO */
+
+.participant-form {
+    display: grid;
+    gap: 16px;
+}
+
+.participant-form label {
+    display: grid;
+    gap: 8px;
+    color: #d9bc82;
+    min-width: 0;
+}
+
+/* TRES FOTOGRAFÍAS */
+
+.participant-photos {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.participant-photos img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: #30261a;
+    border-radius: 8px;
+}
+
+.participant-photos input {
+    font-size: 12px;
+    padding: 6px;
+}
+
+/* MENSAJES DEL SISTEMA */
+
+.participant-notice {
+    color: #e5c17c !important;
+    overflow-wrap: anywhere;
+}
+
+.participant-notice:empty {
+    display: none;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 650px) {
+
+    .participant-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .participant-photos img {
+        max-width: 220px;
+    }
+
+    .participant-header {
+        align-items: flex-start;
+    }
+}

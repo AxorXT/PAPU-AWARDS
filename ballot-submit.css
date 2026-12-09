@@ -1,0 +1,480 @@
+
+/* ===================================
+   PAPU AWARDS - ENVÍO DEFINITIVO
+=================================== */
+
+.ballot-confirmation,
+.ballot-success {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: calc(100% - 32px);
+
+    max-width: 620px;
+
+    margin: 40px auto;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    border: 1px solid #806339;
+
+    border-radius: 18px;
+
+    background: radial-gradient(
+        ellipse at top,
+        #38291a,
+        #17120d 45%,
+        #0e0c09 85%
+    );
+
+    box-shadow:
+        0 20px 80px #0009,
+        0 0 40px #d6b36b11;
+
+    animation: votingEnter 0.6s ease both;
+}
+
+.ballot-confirmation h2,
+.ballot-success h2 {
+
+    color: #f1d89b;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 5vw, 42px);
+
+    margin: 22px 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* ICONO DE CONFIRMACIÓN */
+
+.ballot-confirmation-icon {
+
+    color: #e9cd8e;
+
+    font-size: 70px;
+
+    margin: 25px auto 10px;
+
+    text-shadow: 0 0 35px #d6b36b55;
+
+    animation: votingGlow 3s infinite;
+}
+
+/* RESUMEN DE VOTOS */
+
+.ballot-confirmation-summary {
+
+    display: grid;
+
+    gap: 16px;
+
+    margin: 25px 0;
+
+    padding: 22px;
+
+    background: #211b13;
+
+    border: 1px solid #57472e;
+
+    border-radius: 12px;
+}
+
+.ballot-confirmation-summary > div:not(.ballot-progress) {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    color: #c5b59a;
+
+    font-size: 14px;
+}
+
+.ballot-confirmation-summary strong {
+
+    color: #a1d9ad;
+}
+
+/* ADVERTENCIA */
+
+.ballot-warning {
+
+    color: #d9bc82;
+
+    background: #302419;
+
+    border: 1px solid #806339;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin: 22px 0;
+}
+
+/* CASILLA DE CONFIRMACIÓN */
+
+.ballot-confirm-check {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #e9cd8e;
+
+    font-size: 13px;
+
+    text-align: left;
+
+    margin: 30px auto;
+
+    cursor: pointer;
+}
+
+.ballot-confirm-check input {
+
+    flex: 0 0 22px;
+
+    width: 22px;
+
+    height: 22px;
+
+    accent-color: #d6b36b;
+
+    cursor: pointer;
+}
+
+/* BOTONES */
+
+.ballot-confirmation button,
+.ballot-success button {
+
+    width: auto;
+
+    min-width: 0;
+
+    max-width: 100%;
+}
+
+#cancelBallotSubmission {
+
+    display: block;
+
+    margin: 15px auto 0;
+}
+
+/* MENSAJES */
+
+.ballot-submit-message {
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin: 15px auto;
+
+    overflow-wrap: anywhere;
+}
+
+.ballot-submit-message:empty {
+
+    display: none;
+}
+
+.ballot-submit-message.processing {
+
+    color: #d6b36b;
+
+    animation: ballotSavingPulse 1s infinite;
+}
+
+.ballot-submit-message.error {
+
+    color: #f0aaaa;
+
+    background: #42202066;
+
+    border: 1px solid #713e3e;
+
+    padding: 12px;
+
+    border-radius: 8px;
+}
+
+/* ===================================
+   PANTALLA DE AGRADECIMIENTO
+=================================== */
+
+.ballot-success-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 105px;
+
+    height: 105px;
+
+    margin: 35px auto 25px;
+
+    border: 2px solid #d6b36b;
+
+    border-radius: 50%;
+
+    color: #f1d89b;
+
+    background: radial-gradient(
+        circle,
+        #594323,
+        #2b2115
+    );
+
+    font-size: 55px;
+
+    box-shadow:
+        0 0 40px #d6b36b44,
+        inset 0 0 20px #d6b36b22;
+
+    animation:
+        ballotSuccessEnter 0.7s ease both;
+}
+
+#ballotSuccessName {
+
+    color: #d9bc82;
+
+    font-size: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+#ballotSuccessTotal {
+
+    color: #a1d9ad;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.ballot-success-lock {
+
+    margin: 30px 0;
+
+    padding: 25px;
+
+    border: 1px solid #66502e;
+
+    border-radius: 12px;
+
+    background: #211b13;
+}
+
+.ballot-success-lock > span {
+
+    font-size: 32px;
+
+    color: #d6b36b;
+}
+
+.ballot-success-lock h3 {
+
+    color: #e9cd8e;
+
+    font-size: 19px;
+
+    margin: 14px 0;
+}
+
+.ballot-success-lock p {
+
+    color: #b8aa91;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.ballot-farewell {
+
+    color: #e9cd8e;
+
+    font-family: Georgia, serif;
+
+    font-size: 23px;
+
+    font-weight: normal;
+
+    margin: 25px 0;
+}
+
+/* CONFETI */
+
+.ballot-celebration {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.ballot-success > :not(.ballot-celebration) {
+
+    position: relative;
+
+    z-index: 1;
+}
+
+.ballot-confetti {
+
+    position: absolute;
+
+    top: -30px;
+
+    opacity: 0;
+
+    animation:
+        ballotConfettiFall
+        4s
+        linear
+        forwards;
+}
+
+/* ANIMACIONES */
+
+@keyframes ballotSuccessEnter {
+
+    0% {
+
+        opacity: 0;
+
+        transform: scale(0.4);
+    }
+
+    70% {
+
+        opacity: 1;
+
+        transform: scale(1.12);
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+@keyframes ballotConfettiFall {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translateY(-20px)
+            rotate(0deg);
+    }
+
+    85% {
+
+        opacity: 0.8;
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--drift),
+                1000px
+            )
+            rotate(720deg);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .ballot-confirmation,
+    .ballot-success {
+
+        width: calc(100% - 20px);
+
+        margin: 20px auto;
+
+        padding: 25px 18px;
+    }
+
+    .ballot-confirmation-summary {
+
+        padding: 15px;
+    }
+
+    .ballot-warning {
+
+        font-size: 12px;
+
+        padding: 15px;
+    }
+
+    .ballot-success-icon {
+
+        width: 85px;
+
+        height: 85px;
+
+        font-size: 42px;
+    }
+
+    .ballot-farewell {
+
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ballot-confirmation,
+    .ballot-success,
+    .ballot-success-icon,
+    .ballot-confirmation-icon,
+    .ballot-submit-message {
+
+        animation: none;
+    }
+
+    .ballot-celebration {
+
+        display: none;
+    }
+}

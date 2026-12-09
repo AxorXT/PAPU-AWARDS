@@ -1,0 +1,1337 @@
+
+/* =========================================
+   THE PAPU AWARDS 2026
+   ESCENARIO CINEMATOGRÁFICO
+========================================= */
+
+.presentation-stage {
+
+    --stage-gold: #d6b36b;
+    --stage-light-gold: #f5dfa7;
+    --stage-dark-gold: #8d6327;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background: #080705;
+
+    color: #f5dfa7;
+
+    font-family: Georgia, serif;
+
+    outline: none;
+}
+
+.presentation-stage *,
+.presentation-stage *::before,
+.presentation-stage *::after {
+
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FONDO CINEMATOGRÁFICO
+========================================= */
+
+.presentation-background {
+
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+    background: radial-gradient(
+
+        ellipse at 50% 40%,
+
+        #392817 0%,
+
+        #1a120b 30%,
+
+        #0c0906 65%,
+
+        #050403 100%
+
+    );
+}
+
+/* LUCES DEL ESCENARIO */
+
+.presentation-light {
+
+    position: absolute;
+
+    top: -10%;
+
+    width: 65%;
+
+    height: 120%;
+
+    transform-origin: top center;
+
+    background: linear-gradient(
+
+        180deg,
+
+        #f5dfa733,
+
+        #d6b36b11 50%,
+
+        transparent 90%
+
+    );
+
+    clip-path: polygon(
+
+        48% 0,
+
+        52% 0,
+
+        100% 100%,
+
+        0 100%
+
+    );
+
+    filter: blur(16px);
+
+    pointer-events: none;
+}
+
+.presentation-light.light-left {
+
+    left: -15%;
+
+    transform: rotate(-28deg);
+
+    animation:
+        presentationLightLeft
+        12s
+        ease-in-out
+        infinite;
+}
+
+.presentation-light.light-right {
+
+    right: -15%;
+
+    transform: rotate(28deg);
+
+    animation:
+        presentationLightRight
+        15s
+        ease-in-out
+        infinite;
+}
+
+.presentation-glow {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+
+        ellipse at 50% 30%,
+
+        #d6b36b16,
+
+        transparent 60%
+
+    );
+
+    animation:
+        presentationAmbientGlow
+        6s
+        ease-in-out
+        infinite;
+}
+
+/* =========================================
+   PARTÍCULAS
+========================================= */
+
+#presentationParticles {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+}
+
+.presentation-particle {
+
+    position: absolute;
+
+    background: #f5dfa7;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #d6b36b;
+
+    animation:
+
+        presentationParticleFloat
+
+        linear
+
+        infinite;
+}
+
+/* =========================================
+   MARCO DORADO
+========================================= */
+
+.presentation-frame {
+
+    position: absolute;
+
+    inset: 22px;
+
+    border: 1px solid #80633955;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.presentation-corner {
+
+    position: absolute;
+
+    width: 65px;
+
+    height: 65px;
+
+    border-color: #d6b36b;
+
+    border-style: solid;
+
+    border-width: 0;
+
+    pointer-events: none;
+}
+
+.corner-tl {
+
+    top: 22px;
+    left: 22px;
+
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner-tr {
+
+    top: 22px;
+    right: 22px;
+
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.corner-bl {
+
+    bottom: 22px;
+    left: 22px;
+
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner-br {
+
+    bottom: 22px;
+    right: 22px;
+
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.presentation-topbar {
+
+    position: absolute;
+
+    top: 42px;
+
+    left: 60px;
+
+    right: 60px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    color: #b59760;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.presentation-content {
+
+    position: absolute;
+
+    inset: 85px 55px 110px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+}
+
+.presentation-page {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    flex: 1 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    gap: clamp(12px, 2vh, 24px);
+
+    padding: 20px;
+
+    margin: auto;
+
+    animation:
+        presentationPageEnter
+        1.2s
+        ease
+        both;
+}
+
+.presentation-eyebrow {
+
+    font-family: Arial, sans-serif;
+
+    font-size: clamp(9px, 1vw, 15px);
+
+    letter-spacing: 6px;
+
+    color: #c6a15b;
+
+    line-height: 1.8;
+
+    animation:
+        presentationFadeUp
+        1s
+        ease
+        both;
+}
+
+.presentation-heading {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: clamp(32px, 5vw, 90px);
+
+    line-height: 1.12;
+
+    color: #f5dfa7;
+
+    margin: 10px 0;
+
+    text-shadow:
+        0 4px 35px #d6b36b22;
+
+    overflow-wrap: anywhere;
+}
+
+.presentation-decorative-line {
+
+    height: 1px;
+
+    width: min(380px, 70%);
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        #d6b36b,
+
+        transparent
+
+    );
+
+    animation:
+        presentationLineEnter
+        1.4s
+        ease
+        both;
+}
+
+.presentation-subtitle {
+
+    font-size: clamp(14px, 1.6vw, 25px);
+
+    color: #c5b59a;
+
+    line-height: 1.6;
+
+    margin: 15px 0;
+}
+
+/* =========================================
+   PORTADA PRINCIPAL
+========================================= */
+
+.presentation-trophy {
+
+    width: clamp(65px, 10vw, 150px);
+
+    flex-shrink: 0;
+
+    filter:
+        drop-shadow(0 0 35px #d6b36b44);
+
+    animation:
+        presentationTrophyEnter
+        1.5s
+        ease
+        both;
+}
+
+.presentation-trophy svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+}
+
+.presentation-cover-small {
+
+    color: #d6b36b;
+
+    font-size: clamp(16px, 3vw, 45px);
+
+    letter-spacing: clamp(5px, 1.5vw, 20px);
+
+    animation:
+
+        presentationFadeUp
+
+        1s
+
+        0.2s
+
+        both;
+}
+
+.presentation-main-title {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: clamp(46px, 11vw, 180px);
+
+    letter-spacing: clamp(1px, 0.6vw, 12px);
+
+    line-height: 0.95;
+
+    margin: 0;
+
+    color: #d6b36b;
+
+    background: linear-gradient(
+
+        180deg,
+
+        #fff3c5 0%,
+
+        #e9cd8e 35%,
+
+        #b88c44 70%,
+
+        #f1d89b 100%
+
+    );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(0 5px 20px #d6b36b22);
+
+    animation:
+
+        presentationTitleEnter
+
+        1.5s
+
+        0.3s
+
+        both;
+}
+
+.presentation-cover-year {
+
+    color: #d6b36b;
+
+    font-size: clamp(20px, 3.4vw, 50px);
+
+    letter-spacing: 6px;
+
+    animation:
+
+        presentationFadeUp
+
+        1s
+
+        0.7s
+
+        both;
+}
+
+.presentation-cover-caption {
+
+    font-family: Arial, sans-serif;
+
+    color: #9c835e;
+
+    font-size: 11px;
+
+    letter-spacing: 6px;
+
+    margin: 0;
+}
+
+/* BOTÓN DE INICIO */
+
+.presentation-stage .presentation-start-button {
+
+    width: auto;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    margin-top: 12px;
+
+    padding: 15px 30px;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #f1d89b,
+
+        #b88c44
+
+    );
+
+    color: #181107;
+
+    border: 1px solid #f5dfa7;
+
+    border-radius: 4px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    animation:
+
+        presentationFadeUp
+
+        1s
+
+        0.9s
+
+        both;
+}
+
+.presentation-start-button:hover {
+
+    box-shadow:
+        0 0 30px #d6b36b44;
+}
+
+/* =========================================
+   BIENVENIDA
+========================================= */
+
+.presentation-welcome-lines {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    color: #d6b36b;
+
+    font-size: clamp(20px, 2.8vw, 42px);
+}
+
+.presentation-welcome-lines p {
+
+    margin: 0;
+
+    line-height: 1.4;
+
+    animation:
+        presentationFadeUp
+        1.2s
+        both;
+}
+
+.presentation-welcome-lines p:nth-child(1) {
+
+    animation-delay: 0.5s;
+}
+
+.presentation-welcome-lines p:nth-child(2) {
+
+    animation-delay: 1s;
+}
+
+.presentation-welcome-lines p:nth-child(3) {
+
+    animation-delay: 1.5s;
+}
+
+.presentation-welcome-final {
+
+    color: #e9cd8e;
+
+    font-size: clamp(16px, 2vw, 30px);
+
+    font-style: italic;
+
+    line-height: 1.5;
+
+    margin: 25px 0 0;
+
+    animation:
+
+        presentationFadeUp
+
+        1.2s
+
+        2s
+
+        both;
+}
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
+
+.presentation-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: clamp(10px, 2vw, 30px);
+
+    width: min(1100px, 90%);
+
+    margin: 25px auto;
+}
+
+.presentation-stat {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 20px;
+
+    padding: clamp(20px, 4vw, 60px) 10px;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #3b2c1a99,
+
+        #1b140ddd
+
+    );
+
+    border: 1px solid #806339;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 15px 40px #0005;
+
+    animation:
+        presentationFadeUp
+        1.2s
+        both;
+}
+
+.presentation-stat strong {
+
+    color: #f5dfa7;
+
+    font-size: clamp(35px, 6vw, 100px);
+
+    font-weight: normal;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 30px #d6b36b33;
+}
+
+.presentation-stat span {
+
+    color: #b59760;
+
+    font-family: Arial, sans-serif;
+
+    font-size: clamp(8px, 1vw, 14px);
+
+    letter-spacing: 2px;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ANTES DE LA PRIMERA CATEGORÍA
+========================================= */
+
+.presentation-intermission-icon {
+
+    color: #d6b36b;
+
+    font-size: clamp(60px, 10vw, 150px);
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 45px #d6b36b66;
+
+    animation:
+        presentationAmbientGlow
+        4s
+        infinite;
+}
+
+.presentation-placeholder {
+
+    font-family: Arial, sans-serif;
+
+    color: #9c835e;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-top: 25px;
+}
+
+/* =========================================
+   CONTROLES INFERIORES
+========================================= */
+
+.presentation-controls {
+
+    position: absolute;
+
+    bottom: 38px;
+
+    left: 50px;
+
+    right: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    padding: 12px 16px;
+
+    background: #100d09bb;
+
+    border: 1px solid #80633955;
+
+    border-radius: 8px;
+
+    transition:
+
+        opacity 0.3s,
+
+        transform 0.3s;
+}
+
+.presentation-control-group {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.presentation-stage .presentation-controls button,
+.presentation-stage .presentation-show-controls {
+
+    width: auto;
+
+    min-width: 0;
+
+    padding: 9px 13px;
+
+    color: #d6b36b;
+
+    background: #211b13;
+
+    border: 1px solid #66502e;
+
+    border-radius: 5px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.presentation-stage .presentation-controls button:hover:not(:disabled) {
+
+    color: #f5dfa7;
+
+    border-color: #d6b36b;
+
+    background: #382b19;
+}
+
+.presentation-stage button:focus-visible {
+
+    outline: 2px solid #f1d89b;
+
+    outline-offset: 4px;
+}
+
+.presentation-stage .presentation-controls button:disabled {
+
+    opacity: 0.3;
+
+    cursor: not-allowed;
+}
+
+#presentationCounter {
+
+    color: #b59760;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    padding: 0 8px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.presentation-progress {
+
+    height: 4px;
+
+    flex: 1;
+
+    min-width: 60px;
+
+    background: #382b19;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+#presentationProgressFill {
+
+    height: 100%;
+
+    background: linear-gradient(
+
+        90deg,
+
+        #806339,
+
+        #f1d89b
+
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+.presentation-controls.controls-hidden {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+}
+
+.presentation-stage .presentation-show-controls {
+
+    position: absolute;
+
+    right: 45px;
+
+    bottom: 42px;
+
+    opacity: 0.45;
+
+    z-index: 10;
+}
+
+.presentation-stage .presentation-show-controls:hover,
+.presentation-stage .presentation-show-controls:focus-visible {
+
+    opacity: 1;
+}
+
+.presentation-stage [hidden] {
+
+    display: none !important;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes presentationPageEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+@keyframes presentationFadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(22px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes presentationTitleEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.88);
+
+        filter: blur(6px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+        filter: blur(0);
+    }
+}
+
+@keyframes presentationTrophyEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-20px)
+                   scale(0.85);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0)
+                   scale(1);
+    }
+}
+
+@keyframes presentationLineEnter {
+
+    from {
+
+        transform: scaleX(0);
+
+        opacity: 0;
+    }
+
+    to {
+
+        transform: scaleX(1);
+
+        opacity: 1;
+    }
+}
+
+@keyframes presentationParticleFloat {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translate(0, 0);
+    }
+
+    20%, 70% {
+
+        opacity: var(--particle-opacity);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: translate(
+
+            var(--particle-drift),
+
+            -180px
+
+        );
+    }
+}
+
+@keyframes presentationLightLeft {
+
+    0%, 100% {
+
+        transform: rotate(-28deg);
+    }
+
+    50% {
+
+        transform: rotate(-12deg);
+    }
+}
+
+@keyframes presentationLightRight {
+
+    0%, 100% {
+
+        transform: rotate(28deg);
+    }
+
+    50% {
+
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes presentationAmbientGlow {
+
+    0%, 100% {
+
+        opacity: 0.65;
+    }
+
+    50% {
+
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   ADAPTACIÓN A CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .presentation-frame {
+
+        inset: 10px;
+    }
+
+    .presentation-corner {
+
+        width: 30px;
+
+        height: 30px;
+    }
+
+    .corner-tl {
+
+        top: 10px;
+        left: 10px;
+    }
+
+    .corner-tr {
+
+        top: 10px;
+        right: 10px;
+    }
+
+    .corner-bl {
+
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .corner-br {
+
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .presentation-topbar {
+
+        top: 25px;
+
+        left: 25px;
+
+        right: 25px;
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .presentation-content {
+
+        inset: 60px 15px 140px;
+    }
+
+    .presentation-page {
+
+        padding: 10px;
+
+        gap: 13px;
+    }
+
+    .presentation-eyebrow {
+
+        letter-spacing: 3px;
+    }
+
+    .presentation-cover-small {
+
+        letter-spacing: 7px;
+    }
+
+    .presentation-cover-caption {
+
+        letter-spacing: 3px;
+    }
+
+    .presentation-stats {
+
+        width: 100%;
+
+        gap: 8px;
+    }
+
+    .presentation-stat {
+
+        gap: 10px;
+    }
+
+    .presentation-stat span {
+
+        letter-spacing: 1px;
+    }
+
+    .presentation-controls {
+
+        left: 20px;
+
+        right: 20px;
+
+        bottom: 22px;
+
+        justify-content: center;
+
+        padding: 8px;
+
+        gap: 8px;
+    }
+
+    .presentation-progress {
+
+        order: 3;
+
+        flex-basis: 100%;
+    }
+
+    .presentation-stage .presentation-controls button {
+
+        padding: 7px 10px;
+
+        font-size: 10px;
+    }
+
+    .presentation-stage .presentation-show-controls {
+
+        bottom: 25px;
+
+        right: 25px;
+    }
+}
+
+/* PANTALLAS DE POCA ALTURA */
+
+@media (max-height: 600px) {
+
+    .presentation-content {
+
+        top: 55px;
+
+        bottom: 100px;
+    }
+
+    .presentation-page {
+
+        gap: 8px;
+    }
+
+    .presentation-trophy {
+
+        width: 65px;
+    }
+
+    .presentation-main-title {
+
+        font-size: clamp(40px, 9vw, 90px);
+    }
+
+    .presentation-heading {
+
+        font-size: clamp(28px, 5vw, 55px);
+    }
+
+    .presentation-cover-year {
+
+        font-size: 24px;
+    }
+
+    .presentation-stat {
+
+        padding: 15px 8px;
+    }
+
+    .presentation-intermission-icon {
+
+        font-size: 60px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .presentation-stage * {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+    #presentationParticles {
+
+        display: none;
+    }
+}
